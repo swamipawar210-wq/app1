@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hand Arena</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+    radial-gradient(circle at top,#1f3b73,#09101f);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.game{
+    width:1000px;
+    max-width:95%;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.logo{
+    font-size:3rem;
+    font-weight:900;
+    text-transform:uppercase;
+    color:#ffd447;
+    text-shadow:0 5px 15px rgba(0,0,0,.5);
+}
+
+.score{
+    background:rgba(255,255,255,.08);
+    padding:15px 25px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+.arena{
+    height:380px;
+    border-radius:30px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hand{
+    font-size:150px;
+    transition:.4s;
+    filter:drop-shadow(0 15px 20px rgba(0,0,0,.4));
+}
+
+.player{
+    transform:rotate(-20deg);
+}
+
+.cpu{
+    transform:rotate(20deg) scaleX(-1);
+}
+
+.vs{
+    font-size:60px;
+    font-weight:bold;
+    color:#ffcb3c;
+    text-shadow:0 0 25px orange;
+}
+
+.controls{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.btn{
+    width:170px;
+    height:80px;
+    border:none;
+    cursor:pointer;
+    color:white;
+    font-size:1.2rem;
+    font-weight:bold;
+    border-radius:20px;
+    transition:.25s;
+    box-shadow:
+    0 12px 0 rgba(0,0,0,.3),
+    0 20px 25px rgba(0,0,0,.35);
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+.rock{
+    background:linear-gradient(135deg,#4da6ff,#0059ff);
+}
+
+.paper{
+    background:linear-gradient(135deg,#38d66b,#11873f);
+}
+
+.scissors{
+    background:linear-gradient(135deg,#ff6f61,#ff2d20);
+}
+
+.result{
+    text-align:center;
+    margin-top:25px;
+    font-size:2rem;
+    font-weight:bold;
+}
+
+.glow{
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:rgba(255,215,0,.15);
+    border-radius:50%;
+    filter:blur(80px);
+}
+
+.left{
+    left:-100px;
+}
+
+.right{
+    right:-100px;
+}
+</style>
+</head>
+<body>
+
+<div class="game">
+
+    <div class="header">
+        <div class="logo">✌ HAND ARENA</div>
+
+        <div class="score">
+            Player: <span id="playerScore">0</span>
+            |
+            CPU: <span id="cpuScore">0</span>
+        </div>
+    </div>
+
+    <div class="arena">
+
+        <div class="glow left"></div>
+        <div class="glow right"></div>
+
+        <div id="playerHand" class="hand player">✊</div>
+
+        <div class="vs">VS</div>
+
+        <div id="cpuHand" class="hand cpu">✊</div>
+
+    </div>
+
+    <div class="controls">
+        <button class="btn rock" onclick="play('rock')">
+            ✊ ROCK
+        </button>
+
+        <button class="btn paper" onclick="play('paper')">
+            ✋ PAPER
+        </button>
+
+        <button class="btn scissors" onclick="play('scissors')">
+            ✌ SCISSORS
+        </button>
+    </div>
+
+    <div id="result" class="result">
+        Choose your gesture
+    </div>
+
+</div>
+
+<script>
+
+const emojis = {
+    rock:"✊",
+    paper:"✋",
+    scissors:"✌"
+};
+
+let playerScore = 0;
+let cpuScore = 0;
+
+function play(playerChoice){
+
+    const options = ["rock","paper","scissors"];
+    const cpuChoice =
+    options[Math.floor(Math.random()*3)];
+
+    document.getElementById("playerHand").textContent =
+    emojis[playerChoice];
+
+    document.getElementById("cpuHand").textContent =
+    emojis[cpuChoice];
+
+    let result = "";
+
+    if(playerChoice === cpuChoice){
+        result = "DRAW";
+    }
+    else if(
+        (playerChoice==="rock" && cpuChoice==="scissors") ||
+        (playerChoice==="paper" && cpuChoice==="rock") ||
+        (playerChoice==="scissors" && cpuChoice==="paper")
+    ){
+        result = "YOU WIN";
+        playerScore++;
+    }
+    else{
+        result = "CPU WINS";
+        cpuScore++;
+    }
+
+    document.getElementById("result").innerHTML =
+        `${result}<br><small>${playerChoice.toUpperCase()} vs ${cpuChoice.toUpperCase()}</small>`;
+
+    document.getElementById("playerScore").textContent =
+    playerScore;
+
+    document.getElementById("cpuScore").textContent =
+    cpuScore;
+}
+
+</script>
+
+</body>
+</html>
